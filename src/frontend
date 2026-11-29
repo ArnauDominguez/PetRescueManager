@@ -17,7 +17,7 @@ function App() {
     },
 
     
-    tituloLogo: {
+    titulo: {
       fontSize: "32px",
       fontWeight: "600",
       letterSpacing: "0.3px",
@@ -30,7 +30,7 @@ function App() {
       padding: "32px",
     },
 
-    titulo: {
+    subtitulo: {
       fontSize: "24px",
       fontWeight: "600",
       marginBottom: "10px",
@@ -91,14 +91,14 @@ function App() {
 
         <div style={{ marginBottom: "30px", textAlign: "center" }}>
 
-          <span style={estilos.tituloLogo}>
+          <span style={estilos.titulo}>
             PetRescue Manager
           </span>
         </div>
 
         <div style={estilos.contenido}>
 
-          <h1 style={{textAlign: "center", ...estilos.titulo}}>
+          <h1 style={{textAlign: "center", ...estilos.subtitulo}}>
             Bienvenido
           </h1>
 
