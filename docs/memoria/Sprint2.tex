@@ -1,0 +1,52 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+
+\geometry{margin=2.5cm}
+
+\title{Avances del proyecto: PetRescue Manager}
+\author{Arnau Domínguez i Pau Molins}
+\date{29 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Qué hemos hecho hoy}
+Hoy he empezado a montar la pantalla de inicio de sesión de PetRescue Manager con JavaScript y React. La idea era hacer algo simple, limpio y que encajara con el tema de una protectora de animales, sin meter todavía funciones complejas que aún no tocan.
+
+\section*{La pantalla de login}
+He hecho una primera versión en \texttt{App.jsx} que ya tiene lo básico:
+\begin{itemize}
+  \item El nombre de la app: PetRescue Manager.
+  \item Un título de bienvenida y una frase corta explicando que es para entrar a gestionar la protectora.
+  \item Una cajita para el correo y otra para la contraseña.
+  \item El botón de ``Iniciar sesión''.
+  \item Al final, un pie de página con el nombre de la app y el año.
+\end{itemize}
+
+\section*{Colores y diseño}
+Para darle estilo he creado un objeto \texttt{estilos} dentro de \texttt{App.jsx} y lo he ido poniendo directamente en los elementos con \texttt{style}, así no hace falta crear otro archivo CSS por ahora. Ahí he agrupado cosas como \texttt{pagina}, \texttt{tarjeta}, \texttt{tituloLogo}, \texttt{contenido}, \texttt{titulo}, \texttt{descripcion}, \texttt{etiqueta}, \texttt{input}, \texttt{boton} y \texttt{pie}. De colores he tirado por un fondo oscuro (\texttt{\#111312}) y un verde suave (\texttt{\#789783}) para el botón.
+
+\section*{Arreglo de las franjas en los lados}
+Al probarlo en el navegador salían unas franjas azuladas a los lados y el fondo no quedaba igual en todos sitios. Para quitarlas, he limpiado \texttt{src/index.css} quitando márgenes y rellenos que vienen por defecto y poniendo \texttt{width: 100\%}, \texttt{min-height: 100vh} y el color \texttt{\#111312} en \texttt{html}, \texttt{body} y \texttt{\#root}, además de poner \texttt{width: "100\%"} en \texttt{pagina} dentro de \texttt{App.jsx}.
+
+\section*{El botón}
+Al botón de ``Iniciar sesión'' le he dejado \texttt{type="button"} para que no envíe nada al pulsarlo y \texttt{cursor: "pointer"} para que salga la manita encima. Pensé en hacer que se encogiera un poco o cambiara de color al apretarlo, pero lo he dejado para más adelante para no liar el código todavía con eventos de ratón.
+
+\section*{Cómo está ahora mismo}
+De momento solo está hecha la parte visual: se ve el formulario, los campos están bien puestos, el fondo ya es uniforme y el botón tiene pinta de que se puede pulsar, pero todavía no hace nada ni está conectado a ningún servidor ni base de datos.
+
+\section*{Qué toca después}
+\begin{enumerate}
+  \item Probar cómo se ve la pantalla en distintos tamaños de ventana.
+  \item Seguir pillándole el truco a React y JavaScript.
+  \item Ir haciendo las siguientes pantallas.
+  \item Más adelante, conectar con el backend y hacer el login de verdad.
+\end{enumerate}
+
+\section*{Resumen}
+Buen primer paso: ya tengo la pantalla de inicio de sesión montada, con el fondo bien arreglado y un diseño sencillo que sirve de base para seguir avanzando en las próximas clases.
+
+\end{document}
