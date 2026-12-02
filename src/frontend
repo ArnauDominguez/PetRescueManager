@@ -114,7 +114,7 @@ function App() {
 
             <input
               type="email"
-              placeholder="nombre@protectora.com"
+              placeholder="nombre@gmail.com"
               style={estilos.input}
             />
 
