@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { iniciarSesion, cerrarSesion } from './supabase/auth';
 import { obtenerAnimales } from './supabase/animales';
@@ -97,6 +96,15 @@ function App() {
       color: "#e5e7e6",
     },
 
+    paginaPanel: {
+      minHeight: "100vh",
+      backgroundColor: "#111312",
+      display: "flex",
+      flexDirection: "column",
+      fontFamily: "Arial, sans-serif",
+      color: "#e5e7e6",
+    },
+
     tarjeta: {
       width: "100%",
       maxWidth: "390px",
@@ -179,15 +187,30 @@ function App() {
     panel: {
       width: "100%",
       maxWidth: "1000px",
+      margin: "0 auto",
+      padding: "30px 20px",
+      boxSizing: "border-box",
     },
 
     cabecera: {
+      width: "100%",
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center",
       flexWrap: "wrap",
-      gap: "20px",
-      marginBottom: "30px",
+      gap: "16px",
+      backgroundColor: "#1a1d1b",
+      borderBottom: "1px solid #2b302d",
+      padding: "18px 28px",
+      boxSizing: "border-box",
+    },
+
+    tituloCabecera: {
+      margin: 0,
+      fontSize: "22px",
+      fontWeight: "600",
+      letterSpacing: "0.3px",
+      color: "#f0f2f1",
     },
 
     tabla: {
@@ -207,25 +230,24 @@ function App() {
 
   if (usuario) {
     return (
-      <div style={estilos.pagina}>
-        <div style={estilos.panel}>
-
-          <div style={estilos.cabecera}>
-            <div>
-              <h1>PetRescue Manager</h1>
-              <p style={{ color: "#929a95" }}>
-                Sesión iniciada: {usuario.email}
-              </p>
-            </div>
-
-            <button
-              onClick={logout}
-              style={{ ...estilos.boton, width: "auto" }}
-            >
-              Cerrar sesión
-            </button>
+      <div style={estilos.paginaPanel}>
+        <header style={estilos.cabecera}>
+          <div>
+            <h1 style={estilos.tituloCabecera}>PetRescue Manager</h1>
+            <p style={{ color: "#929a95", margin: "4px 0 0 0", fontSize: "13px" }}>
+              Sesión iniciada: {usuario.email}
+            </p>
           </div>
 
+          <button
+            onClick={logout}
+            style={{ ...estilos.boton, width: "auto", marginTop: 0, padding: "10px 18px" }}
+          >
+            Cerrar sesión
+          </button>
+        </header>
+
+        <div style={estilos.panel}>
           <div style={estilos.contenido}>
             <h2>Panel de gestión</h2>
 
@@ -277,7 +299,6 @@ function App() {
           <p style={estilos.pie}>
             PetRescue Manager · 2026
           </p>
-
         </div>
       </div>
     );
