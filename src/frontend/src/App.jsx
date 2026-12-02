@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { iniciarSesion, cerrarSesion } from './supabase/auth';
 import { obtenerAnimales } from './supabase/animales';
@@ -85,6 +86,9 @@ function App() {
   }
 
   const estilos = {
+
+    // PÁGINA DE LOGIN
+
     pagina: {
       minHeight: "100vh",
       backgroundColor: "#111312",
@@ -94,15 +98,7 @@ function App() {
       padding: "20px",
       fontFamily: "Arial, sans-serif",
       color: "#e5e7e6",
-    },
-
-    paginaPanel: {
-      minHeight: "100vh",
-      backgroundColor: "#111312",
-      display: "flex",
-      flexDirection: "column",
-      fontFamily: "Arial, sans-serif",
-      color: "#e5e7e6",
+      boxSizing: "border-box",
     },
 
     tarjeta: {
@@ -184,45 +180,223 @@ function App() {
       marginTop: "15px",
     },
 
-    panel: {
-      width: "100%",
-      maxWidth: "1000px",
-      margin: "0 auto",
-      padding: "30px 20px",
-      boxSizing: "border-box",
+    // PANEL PRINCIPAL
+
+    paginaPanel: {
+      minHeight: "100vh",
+      backgroundColor: "#111312",
+      display: "flex",
+      flexDirection: "column",
+      fontFamily: "Arial, sans-serif",
+      color: "#e5e7e6",
     },
 
     cabecera: {
       width: "100%",
+      minHeight: "82px",
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center",
-      flexWrap: "wrap",
-      gap: "16px",
+      gap: "20px",
       backgroundColor: "#1a1d1b",
       borderBottom: "1px solid #2b302d",
-      padding: "18px 28px",
+      padding: "15px 35px",
       boxSizing: "border-box",
     },
 
     tituloCabecera: {
       margin: 0,
-      fontSize: "22px",
+      fontSize: "24px",
       fontWeight: "600",
-      letterSpacing: "0.3px",
       color: "#f0f2f1",
     },
 
-    tabla: {
-      width: "100%",
-      borderCollapse: "collapse",
-      marginTop: "20px",
-      textAlign: "left",
+    zonaUsuario: {
+      display: "flex",
+      alignItems: "center",
+      gap: "15px",
     },
 
-    celda: {
-      padding: "15px",
-      borderBottom: "1px solid #343a36",
+    perfil: {
+      width: "43px",
+      height: "43px",
+      borderRadius: "50%",
+      backgroundColor: "#35443b",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      fontSize: "21px",
+    },
+
+    datosUsuario: {
+      display: "flex",
+      flexDirection: "column",
+      gap: "4px",
+    },
+
+    nombreUsuario: {
+      fontSize: "14px",
+      color: "#e5e7e6",
+      fontWeight: "600",
+    },
+
+    rolUsuario: {
+      fontSize: "12px",
+      color: "#929a95",
+    },
+
+    botonLogout: {
+      backgroundColor: "transparent",
+      color: "#789783",
+      border: "1px solid #343a36",
+      borderRadius: "8px",
+      padding: "11px 17px",
+      fontSize: "13px",
+      fontWeight: "600",
+      cursor: "pointer",
+      marginLeft: "12px",
+    },
+
+    cuerpo: {
+      display: "flex",
+      flex: 1,
+      minHeight: "calc(100vh - 82px)",
+    },
+
+    menu: {
+      width: "250px",
+      minWidth: "250px",
+      backgroundColor: "#151816",
+      borderRight: "1px solid #2b302d",
+      padding: "30px 16px",
+      boxSizing: "border-box",
+    },
+
+    opcionMenu: {
+      width: "100%",
+      display: "flex",
+      alignItems: "center",
+      gap: "15px",
+      padding: "15px 17px",
+      marginBottom: "8px",
+      backgroundColor: "transparent",
+      color: "#c5cbc7",
+      border: "none",
+      borderRadius: "8px",
+      fontSize: "15px",
+      textAlign: "left",
+      cursor: "pointer",
+    },
+
+    opcionActiva: {
+      backgroundColor: "#35443b",
+      color: "#e5e7e6",
+    },
+
+    iconoMenu: {
+      fontSize: "19px",
+      width: "22px",
+      textAlign: "center",
+    },
+
+    contenidoPrincipal: {
+      flex: 1,
+      padding: "40px",
+      boxSizing: "border-box",
+      minWidth: 0,
+    },
+
+    tituloPrincipal: {
+      fontSize: "28px",
+      fontWeight: "600",
+      margin: "0 0 12px 0",
+      color: "#f0f2f1",
+    },
+
+    textoPrincipal: {
+      color: "#929a95",
+      fontSize: "15px",
+      marginBottom: "32px",
+      lineHeight: "1.6",
+    },
+
+    tarjetas: {
+      display: "grid",
+      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+      gap: "22px",
+    },
+
+    tarjetaAccion: {
+      backgroundColor: "#1a1d1b",
+      border: "1px solid #2b302d",
+      borderRadius: "13px",
+      padding: "24px",
+      display: "flex",
+      alignItems: "center",
+      gap: "25px",
+      minHeight: "270px",
+      boxSizing: "border-box",
+    },
+
+    imagenAnimal: {
+      width: "42%",
+      minHeight: "220px",
+      borderRadius: "9px",
+      backgroundColor: "#252c28",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      fontSize: "85px",
+      flexShrink: 0,
+    },
+
+    contenidoTarjeta: {
+      flex: 1,
+      minWidth: 0,
+    },
+
+    iconoTarjeta: {
+      width: "55px",
+      height: "55px",
+      borderRadius: "50%",
+      backgroundColor: "#27332c",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      fontSize: "27px",
+      marginBottom: "22px",
+    },
+
+    tituloTarjeta: {
+      fontSize: "22px",
+      fontWeight: "600",
+      color: "#f0f2f1",
+      margin: "0 0 14px 0",
+    },
+
+    textoTarjeta: {
+      fontSize: "15px",
+      color: "#929a95",
+      lineHeight: "1.6",
+      marginBottom: "25px",
+    },
+
+    botonTarjeta: {
+      backgroundColor: "#789783",
+      color: "#111312",
+      border: "none",
+      borderRadius: "8px",
+      padding: "13px 22px",
+      fontSize: "14px",
+      fontWeight: "600",
+      cursor: "pointer",
+    },
+
+    piePanel: {
+      textAlign: "center",
+      color: "#707873",
+      fontSize: "12px",
+      marginTop: "55px",
     },
   };
 
@@ -231,75 +405,197 @@ function App() {
   if (usuario) {
     return (
       <div style={estilos.paginaPanel}>
+
+        {/* CABECERA SUPERIOR */}
+
         <header style={estilos.cabecera}>
+
           <div>
-            <h1 style={estilos.tituloCabecera}>PetRescue Manager</h1>
-            <p style={{ color: "#929a95", margin: "4px 0 0 0", fontSize: "13px" }}>
-              Sesión iniciada: {usuario.email}
+            <h1 style={estilos.tituloCabecera}>
+              PetRescue Manager
+            </h1>
+
+            <p style={{ color: "#929a95", margin: "5px 0 0 0", fontSize: "13px" }}>
+              Gestión de tu protectora
             </p>
           </div>
 
-          <button
-            onClick={logout}
-            style={{ ...estilos.boton, width: "auto", marginTop: 0, padding: "10px 18px" }}
-          >
-            Cerrar sesión
-          </button>
-        </header>
+          <div style={estilos.zonaUsuario}>
 
-        <div style={estilos.panel}>
-          <div style={estilos.contenido}>
-            <h2>Panel de gestión</h2>
-
-            <p style={{ color: "#929a95" }}>
-              Gestión de animales de la protectora.
-            </p>
-
-            <h3>Animales registrados: {animales.length}</h3>
-
-            <button
-              onClick={cargarAnimales}
-              style={{ ...estilos.boton, width: "auto" }}
-            >
-              Actualizar animales
-            </button>
-
-            {errorAnimales && (
-              <p style={estilos.error}>{errorAnimales}</p>
-            )}
-
-            <div style={{ overflowX: "auto" }}>
-              <table style={estilos.tabla}>
-                <thead>
-                  <tr style={{ color: "#789783" }}>
-                    <th style={estilos.celda}>Nombre</th>
-                    <th style={estilos.celda}>Especie</th>
-                    <th style={estilos.celda}>Raza</th>
-                    <th style={estilos.celda}>Edad</th>
-                    <th style={estilos.celda}>Estado</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {animales.map((animal) => (
-                    <tr key={animal.id}>
-                      <td style={estilos.celda}>{animal.nombre}</td>
-                      <td style={estilos.celda}>{animal.especie}</td>
-                      <td style={estilos.celda}>{animal.raza}</td>
-                      <td style={estilos.celda}>{animal.edad}</td>
-                      <td style={estilos.celda}>{animal.estado}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div style={estilos.perfil}>
+              
             </div>
 
+            <div style={estilos.datosUsuario}>
+              <span style={estilos.nombreUsuario}>
+                {usuario.email}
+              </span>
+
+              <span style={estilos.rolUsuario}>
+                Administrador
+              </span>
+            </div>
+
+            <button
+              onClick={logout}
+              style={estilos.botonLogout}
+            >
+              Cerrar sesión
+            </button>
+
           </div>
 
-          <p style={estilos.pie}>
-            PetRescue Manager · 2026
-          </p>
+        </header>
+
+        {/* CUERPO DE LA APLICACIÓN */}
+
+        <div style={estilos.cuerpo}>
+
+          {/* MENÚ LATERAL */}
+
+          <aside style={estilos.menu}>
+
+            <button
+              type="button"
+              style={{ ...estilos.opcionMenu, ...estilos.opcionActiva }}
+            >
+              <span style={estilos.iconoMenu}></span>
+              Inicio
+            </button>
+
+            <button type="button" style={estilos.opcionMenu}>
+              <span style={estilos.iconoMenu}></span>
+              Animales
+            </button>
+
+            <button type="button" style={estilos.opcionMenu}>
+              <span style={estilos.iconoMenu}></span>
+              Adopciones
+            </button>
+
+            <button type="button" style={estilos.opcionMenu}>
+              <span style={estilos.iconoMenu}></span>
+              Donaciones
+            </button>
+
+            <button type="button" style={estilos.opcionMenu}>
+              <span style={estilos.iconoMenu}></span>
+              Solicitudes
+            </button>
+
+            <button type="button" style={estilos.opcionMenu}>
+              <span style={estilos.iconoMenu}></span>
+              Voluntarios
+            </button>
+
+            <button type="button" style={estilos.opcionMenu}>
+              <span style={estilos.iconoMenu}></span>
+              Citas
+            </button>
+
+            <button type="button" style={estilos.opcionMenu}>
+              <span style={estilos.iconoMenu}></span>
+              Mi protectora
+            </button>
+
+            <button type="button" style={estilos.opcionMenu}>
+              <span style={estilos.iconoMenu}></span>
+              Configuración
+            </button>
+
+          </aside>
+
+          {/* CONTENIDO CENTRAL */}
+
+          <main style={estilos.contenidoPrincipal}>
+
+            <h2 style={estilos.tituloPrincipal}>
+              Panel principal
+            </h2>
+
+            <p style={estilos.textoPrincipal}>
+              Bienvenido a tu espacio de gestión. Aquí puedes administrar
+              todas las áreas de tu protectora.
+            </p>
+
+            <div style={estilos.tarjetas}>
+
+              {/* TARJETA ADOPTAR */}
+
+              <div style={estilos.tarjetaAccion}>
+
+                <div style={estilos.imagenAnimal}>
+                  
+                </div>
+
+                <div style={estilos.contenidoTarjeta}>
+
+                  <div style={estilos.iconoTarjeta}>
+                    
+                  </div>
+
+                  <h3 style={estilos.tituloTarjeta}>
+                    Adoptar un animal
+                  </h3>
+
+                  <p style={estilos.textoTarjeta}>
+                    Descubre animales que buscan un hogar lleno de amor.
+                  </p>
+
+                  <button
+                    type="button"
+                    style={estilos.botonTarjeta}
+                  >
+                    Ver animales
+                  </button>
+
+                </div>
+
+              </div>
+
+              {/* TARJETA DONACIONES */}
+
+              <div style={estilos.tarjetaAccion}>
+
+                <div style={estilos.imagenAnimal}>
+                  
+                </div>
+
+                <div style={estilos.contenidoTarjeta}>
+
+                  <div style={estilos.iconoTarjeta}>
+                    
+                  </div>
+
+                  <h3 style={estilos.tituloTarjeta}>
+                    Hacer una donación
+                  </h3>
+
+                  <p style={estilos.textoTarjeta}>
+                    Tu apoyo nos ayuda a seguir cuidando y salvando vidas.
+                  </p>
+
+                  <button
+                    type="button"
+                    style={estilos.botonTarjeta}
+                  >
+                    Donar ahora
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <p style={estilos.piePanel}>
+              PetRescue Manager · 2026
+            </p>
+
+          </main>
+
         </div>
+
       </div>
     );
   }
@@ -308,6 +604,7 @@ function App() {
 
   return (
     <div style={estilos.pagina}>
+
       <div style={estilos.tarjeta}>
 
         <div style={{ marginBottom: "30px", textAlign: "center" }}>
@@ -375,6 +672,7 @@ function App() {
         </p>
 
       </div>
+
     </div>
   );
 }
