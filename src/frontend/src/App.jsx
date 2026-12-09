@@ -157,11 +157,24 @@ function App() {
       width: "100%",
       padding: "13px",
       backgroundColor: "#789783",
-      color: "#111312",
+      color: "#e5e7e6",
       border: "none",
       borderRadius: "8px",
       fontSize: "14px",
       fontWeight: "600",
+      marginTop: "5px",
+      cursor: "pointer",
+    },
+
+    botonRegistro: {
+      width: "100%",
+      padding: "13px",
+      backgroundColor: "#ffffff00",
+      color: "#e5e7e6",
+      border: "none",
+      borderRadius: "8px",
+      fontSize: "14px",
+      fontWeight: "500",
       marginTop: "5px",
       cursor: "pointer",
     },
@@ -178,6 +191,20 @@ function App() {
       fontSize: "13px",
       textAlign: "center",
       marginTop: "15px",
+    },
+
+    //Pagina Registro
+
+    paginaRegistro: {
+      minHeight: "100vh",
+      backgroundColor: "#111312",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      padding: "20px",
+      fontFamily: "Arial, sans-serif",
+      color: "#e5e7e6",
+      boxSizing: "border-box",
     },
 
     // PANEL PRINCIPAL
@@ -502,7 +529,7 @@ function App() {
               <span style={estilos.iconoMenu}></span>
               Configuración
             </button>
-
+      
           </aside>
 
           {/* CONTENIDO CENTRAL */}
@@ -662,6 +689,14 @@ function App() {
             {mensaje && (
               <p style={estilos.error}>{mensaje}</p>
             )}
+
+            <button
+              type="submit"
+              style={estilos.botonRegistro}
+              disabled={cargando}
+            >
+              {cargando ? "Conectando..." : "¿No tienes cuenta? Registrate"}
+            </button>
 
           </form>
 
