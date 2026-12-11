@@ -14,6 +14,12 @@ function App() {
   const [cargando, setCargando] = useState(false);
   const [errorAnimales, setErrorAnimales] = useState("");
   const [mostrarRegistro, setMostrarRegistro] = useState(false);
+  const [nombreRegistro, setNombreRegistro] = useState("");
+  const [apellidoRegistro, setApellidoRegistro] = useState("");
+  const [correoRegistro, setCorreoRegistro] = useState("");
+  const [telefonoRegistro, setTelefonoRegistro] = useState("");
+  const [contrasenaRegistro, setContrasenaRegistro] = useState("");
+  const [repetirContrasena, setRepetirContrasena] = useState("");
 
   // Comprobar si existe una sesión iniciada
   useEffect(() => {
@@ -85,11 +91,26 @@ function App() {
       setMensaje("");
     }
   }
-
+  //Registrar
   async function registrar() {
         setMostrarRegistro(true);
   }
+  function completarRegistro(evento) {
+    evento.preventDefault();
 
+    if (contrasenaRegistro !== repetirContrasena) {
+      setMensaje("Las contraseñas no coinciden.");
+    return;
+    }
+
+    setMensaje("");
+
+    setUsuario({
+      email: correoRegistro
+    });
+
+    setMostrarRegistro(false);
+  }
   const estilos = {
 
     // PÁGINA DE LOGIN
@@ -632,102 +653,117 @@ function App() {
     );
   }
   // PÁGINA DE REGISTRO
-if (mostrarRegistro) {
+
+  // PÁGINA DE REGISTRO
+  if (mostrarRegistro) {
     return (
-        <div style={estilos.paginaRegistro}>
+      <div style={estilos.paginaRegistro}>
+        <div style={estilos.tarjeta}>
+          <div style={estilos.contenido}>
 
-            <div style={estilos.tarjeta}>
+            <h1 style={{ textAlign: "center", ...estilos.subtitulo }}>
+              Crear una cuenta
+            </h1>
 
-                <div style={estilos.contenido}>
+            <p style={estilos.descripcion}>
+              Regístrate para acceder a PetRescue Manager.
+            </p>
 
-                    <h1 style={{textAlign: "center", ...estilos.subtitulo}}>
-                        Crear una cuenta
-                    </h1>
+            <form onSubmit={completarRegistro}>
 
-                    <p style={estilos.descripcion}>
-                        Regístrate para acceder a PetRescue Manager.
-                    </p>
-                    <form onSubmit={login}>
+              <label style={estilos.etiqueta}>Nombre</label>
+              <input
+                type="text"
+                placeholder="Introduce tu nombre"
+                style={estilos.input}
+                value={nombreRegistro}
+                onChange={(e) => setNombreRegistro(e.target.value)}
+                required
+              />
 
-                      <label style={estilos.etiqueta}>
-                        Nombre
-                      </label>
+              <label style={estilos.etiqueta}>Apellido</label>
+              <input
+                type="text"
+                placeholder="Introduce tu apellido"
+                style={estilos.input}
+                value={apellidoRegistro}
+                onChange={(e) => setApellidoRegistro(e.target.value)}
+                required
+              />
 
-                      <input
-                        placeholder="Introduce tu nombre"
-                        style={estilos.input}
-                        value={nombre}
-                        onChange={(e) => setCorreo(e.target.value)}
-                        required
-                      />
+              <label style={estilos.etiqueta}>Correo electrónico</label>
+              <input
+                type="email"
+                placeholder="nombre@gmail.com"
+                style={estilos.input}
+                value={correoRegistro}
+                onChange={(e) => setCorreoRegistro(e.target.value)}
+                required
+              />
 
-                      <label style={estilos.etiqueta}>
-                        Correo electrónico
-                      </label>
+              <label style={estilos.etiqueta}>Número de teléfono</label>
+              <input
+                type="tel"
+                placeholder="Introduce tu teléfono"
+                style={estilos.input}
+                value={telefonoRegistro}
+                onChange={(e) => setTelefonoRegistro(e.target.value)}
+                pattern='[0-9]{9}'
+                maxLength={9}
+                minLength={9}
+                required
+              />
 
-                      <input
-                        type="email"
-                        placeholder="nombre@gmail.com"
-                        style={estilos.input}
-                        value={correo}
-                        onChange={(e) => setCorreo(e.target.value)}
-                        required
-                      />
+              <label style={estilos.etiqueta}>Contraseña</label>
+              <input
+                type="password"
+                placeholder="Introduce tu contraseña"
+                style={estilos.input}
+                value={contrasenaRegistro}
+                onChange={(e) => setContrasenaRegistro(e.target.value)}
+                required
+              />
 
-                      <label style={estilos.etiqueta}>
-                        Contraseña
-                      </label>
+              <label style={estilos.etiqueta}>Repite la contraseña</label>
+              <input
+                type="password"
+                placeholder="Introduce tu contraseña de nuevo"
+                style={estilos.input}
+                value={repetirContrasena}
+                onChange={(e) => setRepetirContrasena(e.target.value)}
+                required
+              />
 
-                      <input
-                        type="password"
-                        placeholder="Introduce tu contraseña"
-                        style={estilos.input}
-                        value={contrasena}
-                        onChange={(e) => setContrasena(e.target.value)}
-                        required
-                      />
-                      <label style={estilos.etiqueta}>
-                        Repite la contraseña
-                      </label>
+              {mensaje && (
+                <p style={estilos.error}>{mensaje}</p>
+              )}
 
-                      <input
-                        type="password"
-                        placeholder="Introduce tu contraseña de nuevo"
-                        style={estilos.input}
-                        value={contrasena}
-                        onChange={(e) => setContrasena(e.target.value)}
-                        required
-                      />
+              <button
+                type="submit"
+                style={estilos.boton}
+              >
+                Registrarte
+              </button>
 
-                      {mensaje && (
-                        <p style={estilos.error}>{mensaje}</p>
-                      )}
+            </form>
 
-                    </form>
+            <button
+              type="button"
+              onClick={() => {
+                setMostrarRegistro(false);
+                setMensaje("");
+              }}
+              style={estilos.botonRegistro}
+            >
+              Volver al inicio de sesión
+            </button>
 
-                    <button
-                      type="submit"
-                      style={estilos.boton}
-                      disabled={cargando}
-                    >
-                      {cargando ? "Conectando..." : "Iniciar sesión"}
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={() => setMostrarRegistro(false)}
-                        style={estilos.boton}
-                    >
-                        Volver al inicio de sesión
-                    </button>
-
-                </div>
-
-            </div>
-
+          </div>
         </div>
+      </div>
     );
-}
+  }
+
   // PÁGINA DE INICIO DE SESIÓN
 
   return (
