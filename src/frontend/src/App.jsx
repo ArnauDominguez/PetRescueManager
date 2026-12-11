@@ -13,6 +13,7 @@ function App() {
   const [animales, setAnimales] = useState([]);
   const [cargando, setCargando] = useState(false);
   const [errorAnimales, setErrorAnimales] = useState("");
+  const [mostrarRegistro, setMostrarRegistro] = useState(false);
 
   // Comprobar si existe una sesión iniciada
   useEffect(() => {
@@ -83,6 +84,10 @@ function App() {
       setContrasena("");
       setMensaje("");
     }
+  }
+
+  async function registrar() {
+        setMostrarRegistro(true);
   }
 
   const estilos = {
@@ -626,7 +631,103 @@ function App() {
       </div>
     );
   }
+  // PÁGINA DE REGISTRO
+if (mostrarRegistro) {
+    return (
+        <div style={estilos.paginaRegistro}>
 
+            <div style={estilos.tarjeta}>
+
+                <div style={estilos.contenido}>
+
+                    <h1 style={{textAlign: "center", ...estilos.subtitulo}}>
+                        Crear una cuenta
+                    </h1>
+
+                    <p style={estilos.descripcion}>
+                        Regístrate para acceder a PetRescue Manager.
+                    </p>
+                    <form onSubmit={login}>
+
+                      <label style={estilos.etiqueta}>
+                        Nombre
+                      </label>
+
+                      <input
+                        placeholder="Introduce tu nombre"
+                        style={estilos.input}
+                        value={nombre}
+                        onChange={(e) => setCorreo(e.target.value)}
+                        required
+                      />
+
+                      <label style={estilos.etiqueta}>
+                        Correo electrónico
+                      </label>
+
+                      <input
+                        type="email"
+                        placeholder="nombre@gmail.com"
+                        style={estilos.input}
+                        value={correo}
+                        onChange={(e) => setCorreo(e.target.value)}
+                        required
+                      />
+
+                      <label style={estilos.etiqueta}>
+                        Contraseña
+                      </label>
+
+                      <input
+                        type="password"
+                        placeholder="Introduce tu contraseña"
+                        style={estilos.input}
+                        value={contrasena}
+                        onChange={(e) => setContrasena(e.target.value)}
+                        required
+                      />
+                      <label style={estilos.etiqueta}>
+                        Repite la contraseña
+                      </label>
+
+                      <input
+                        type="password"
+                        placeholder="Introduce tu contraseña de nuevo"
+                        style={estilos.input}
+                        value={contrasena}
+                        onChange={(e) => setContrasena(e.target.value)}
+                        required
+                      />
+
+                      {mensaje && (
+                        <p style={estilos.error}>{mensaje}</p>
+                      )}
+
+                    </form>
+
+                    <button
+                      type="submit"
+                      style={estilos.boton}
+                      disabled={cargando}
+                    >
+                      {cargando ? "Conectando..." : "Iniciar sesión"}
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => setMostrarRegistro(false)}
+                        style={estilos.boton}
+                    >
+                        Volver al inicio de sesión
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    );
+}
   // PÁGINA DE INICIO DE SESIÓN
 
   return (
@@ -690,15 +791,15 @@ function App() {
               <p style={estilos.error}>{mensaje}</p>
             )}
 
-            <button
-              type="submit"
+          </form>
+          
+          <button
+              onClick={registrar}  
               style={estilos.botonRegistro}
               disabled={cargando}
             >
               {cargando ? "Conectando..." : "¿No tienes cuenta? Registrate"}
             </button>
-
-          </form>
 
         </div>
 
