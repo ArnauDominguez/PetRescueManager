@@ -755,7 +755,7 @@ function App() {
               }}
               style={estilos.botonRegistro}
             >
-              Volver al inicio de sesión
+              ¿Ya tienes cuenta? Inicia Sesion
             </button>
 
           </div>
