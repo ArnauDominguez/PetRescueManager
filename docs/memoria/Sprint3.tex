@@ -1,0 +1,156 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+
+\geometry{margin=2.5cm}
+
+\title{Avances del proyecto: PetRescue Manager - Sprint 3}
+\author{Arnau Domínguez i Pau Molins}
+\date{16 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Qué hemos hecho durante este sprint}
+
+En este sprint hemos continuado desarrollando PetRescue Manager.
+En el sprint anterior solamente teníamos la parte visual del
+inicio de sesión. Ahora hemos conectado la aplicación con una
+base de datos y hemos añadido nuevas pantallas y funcionalidades.
+
+\section*{Mejoras en la interfaz}
+
+Hemos ampliado la parte visual de la aplicación manteniendo
+los colores y el estilo que teníamos anteriormente.
+
+Las principales mejoras han sido:
+
+\begin{itemize}
+    \item Formulario de registro de usuarios.
+    \item Panel principal de la aplicación.
+    \item Menú de navegación.
+    \item Nuevos botones y apartados.
+    \item Opción para cerrar sesión.
+\end{itemize}
+
+Algunos apartados todavía son solamente visuales y los iremos
+desarrollando en los siguientes sprints.
+
+\section*{Conexión con la base de datos}
+
+Para gestionar la información de la aplicación hemos utilizado
+Supabase, que trabaja con una base de datos PostgreSQL.
+
+Hemos creado las siguientes tablas:
+
+\begin{itemize}
+    \item Perfiles.
+    \item Animales.
+    \item Adoptantes.
+    \item Adopciones.
+    \item Visitas veterinarias.
+\end{itemize}
+
+También hemos añadido algunos animales de prueba para comprobar
+que la conexión entre la aplicación y la base de datos funciona.
+
+\section*{Inicio de sesión y registro}
+
+Hemos conectado los formularios de React con Supabase para que
+los usuarios puedan registrarse e iniciar sesión de verdad.
+
+En el formulario de registro se solicitan los siguientes datos:
+
+\begin{itemize}
+    \item Nombre y apellidos.
+    \item Correo electrónico.
+    \item Número de teléfono.
+    \item Contraseña.
+\end{itemize}
+
+Hemos añadido comprobaciones para que las contraseñas coincidan
+y tengan un mínimo de ocho caracteres.
+
+Cuando un usuario se registra, recibe un correo electrónico
+para confirmar su cuenta. Después de confirmarla, puede iniciar
+sesión en la aplicación.
+
+\section*{Registro automático en la base de datos}
+
+Hemos creado un trigger en Supabase para que, cuando se registre
+un usuario, se cree automáticamente su perfil en la base de datos.
+
+De esta manera, no tenemos que introducir los datos de cada
+usuario manualmente.
+
+También hemos configurado permisos para que cada usuario pueda
+consultar su propio perfil.
+
+\section*{Organización del código}
+
+Para tener el proyecto más organizado, hemos separado la
+conexión con Supabase en diferentes archivos:
+
+\begin{itemize}
+    \item \texttt{conexion.js}: conecta la aplicación con Supabase.
+    \item \texttt{auth.js}: gestiona el registro y las sesiones.
+    \item \texttt{animales.js}: permite consultar los animales.
+    \item \texttt{App.jsx}: contiene la interfaz y su funcionamiento.
+\end{itemize}
+
+También hemos reorganizado las carpetas para evitar tener
+dos versiones diferentes del frontend.
+
+\section*{Problemas encontrados}
+
+Durante el desarrollo hemos tenido algunos problemas:
+
+\begin{itemize}
+    \item Archivos duplicados en el frontend.
+    \item Problemas de permisos en la base de datos.
+    \item Diferencias entre las versiones del código.
+    \item El correo de confirmación redirigía a localhost.
+\end{itemize}
+
+Hemos solucionado estos problemas reorganizando los archivos,
+configurando los permisos de Supabase y modificando la dirección
+a la que redirige el correo de confirmación.
+
+\section*{Trabajo en equipo}
+
+Hemos utilizado GitHub y GitHub Codespaces para trabajar los
+dos en el mismo proyecto.
+
+Durante este sprint hemos trabajado con la rama
+\texttt{feature/supabase}, donde hemos subido los cambios
+relacionados con la conexión a la base de datos.
+
+También hemos utilizado un archivo \texttt{.env} para guardar
+la configuración de conexión sin subirla al repositorio.
+
+\section*{Qué toca después}
+
+\begin{enumerate}
+    \item Implementar la gestión de animales.
+    \item Permitir añadir, modificar y eliminar animales.
+    \item Diferenciar los permisos según el tipo de usuario.
+    \item Desarrollar el apartado de adopciones.
+    \item Continuar mejorando el diseño de la aplicación.
+\end{enumerate}
+
+\section*{Resumen}
+
+En este sprint hemos conseguido pasar de una aplicación
+solamente visual a una aplicación conectada con una base
+de datos.
+
+Actualmente podemos registrar usuarios, confirmar sus cuentas
+por correo electrónico, iniciar sesión y guardar sus datos
+automáticamente.
+
+Todavía quedan funcionalidades por desarrollar, pero ya tenemos
+una base sobre la que podemos continuar trabajando.
+
+\end{document}
