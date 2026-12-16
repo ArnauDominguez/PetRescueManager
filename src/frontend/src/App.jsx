@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { iniciarSesion, cerrarSesion } from './supabase/auth';
+import {iniciarSesion, cerrarSesion, registrarUsuario} from './supabase/auth';
 import { obtenerAnimales } from './supabase/animales';
 import { supabase } from './supabase/conexion';
 
@@ -95,21 +95,72 @@ function App() {
   async function registrar() {
         setMostrarRegistro(true);
   }
-  function completarRegistro(evento) {
+  // Completar el registro de un nuevo usuario
+  async function completarRegistro(evento) {
     evento.preventDefault();
-
-    if (contrasenaRegistro !== repetirContrasena) {
-      setMensaje("Las contraseñas no coinciden.");
-    return;
-    }
 
     setMensaje("");
 
-    setUsuario({
-      email: correoRegistro
-    });
+  // Comprobar que las contraseñas coinciden
+    if (contrasenaRegistro !== repetirContrasena) {
+      setMensaje("Las contraseñas no coinciden.");
+      return;
+    }
 
-    setMostrarRegistro(false);
+    // Comprobar la longitud de la contraseña
+    if (contrasenaRegistro.length < 8) {
+      setMensaje("La contraseña debe tener al menos 8 caracteres.");
+      return;
+    }
+
+    setCargando(true);
+
+    try {
+
+      // Enviar los datos a Supabase
+      const { data, error } = await registrarUsuario(
+        nombreRegistro,
+        apellidoRegistro,
+        correoRegistro,
+        telefonoRegistro,
+        contrasenaRegistro
+      );
+
+      // Comprobar si existe algún error
+      if (error) {
+        setMensaje("Error al registrarse: " + error.message);
+        return;
+      }
+
+      // Preparar el inicio de sesión
+      setCorreo(correoRegistro);
+
+      // Limpiar los campos del formulario
+      setNombreRegistro("");
+      setApellidoRegistro("");
+      setCorreoRegistro("");
+      setTelefonoRegistro("");
+      setContrasenaRegistro("");
+      setRepetirContrasena("");
+
+      // Volver a la página de inicio de sesión
+      setMostrarRegistro(false);
+
+      if (data.session) {
+        setMensaje("");
+      } else {
+        setMensaje("Revisa tu correo para confirmar tu cuenta.");
+      }
+
+    } catch (error) {
+
+      setMensaje("Error de conexión con Supabase.");
+
+    } finally {
+
+      setCargando(false);
+
+    }
   }
   const estilos = {
 
@@ -485,7 +536,7 @@ function App() {
               </span>
 
               <span style={estilos.rolUsuario}>
-                Administrador
+                Usuario registrado
               </span>
             </div>
 
@@ -738,12 +789,13 @@ function App() {
                 <p style={estilos.error}>{mensaje}</p>
               )}
 
-              <button
+            <button
                 type="submit"
                 style={estilos.boton}
+                disabled={cargando}
               >
-                Registrarte
-              </button>
+                {cargando ? "Registrando..." : "Registrarte"}
+            </button>
 
             </form>
 
